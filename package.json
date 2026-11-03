@@ -1,17 +1,49 @@
 {
   "name": "agent-mission-planner",
-  "description": "AI agent planning system with goal decomposition and progress tracking",
+  "description": "Deterministic mission planner for agents: goal decomposition, DAG dependencies, weighted progress, hash-chained journal",
   "version": "1.0.0",
   "type": "module",
-  "scripts": {
-    "test": "bun test",
-    "build": "tsc"
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
   },
-  "dependencies": {
-    "commander": "^11.1.0"
+  "files": [
+    "dist",
+    "src/demo-output.txt"
+  ],
+  "bin": {
+    "amp": "./dist/cli-main.js"
+  },
+  "scripts": {
+    "prepare": "tsc",
+    "build": "tsc",
+    "test": "bun test",
+    "verify:demo": "bun src/cli.ts demo | diff - src/demo-output.txt"
+  },
+  "keywords": [
+    "agent",
+    "autonomous-agents",
+    "mission-planner",
+    "task-graph",
+    "dag",
+    "goal-decomposition",
+    "hash-chain",
+    "append-only-log"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Retsumdk/agent-mission-planner.git"
   },
   "devDependencies": {
-    "bun-types": "^1.0.0",
-    "typescript": "^5.3.0"
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
   }
 }

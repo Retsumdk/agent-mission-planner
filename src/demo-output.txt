@@ -1,0 +1,54 @@
+=== amp demo ===
+-- create mission (goal decomposed into a weighted chain) --
+mission               msn_5284ccb4be
+goal                  Register the sandbox key and then rotate the stale secret; then capture failing traces
+tasks                 3
+progress              0.0%
+  tsk_f643c98e60  w=1  deps=[]  Register the sandbox key
+  tsk_df04e303fb  w=2  deps=[tsk_f643c98e60]  rotate the stale secret
+  tsk_24a9877797  w=1  deps=[tsk_df04e303fb]  capture failing traces
+
+-- add an extra task and wire its dependency --
+added                 tsk_2bb0579c86
+dependency            tsk_2bb0579c86 -> tsk_f643c98e60
+
+-- progress before any work --
+mission               msn_5284ccb4be
+weight                0/6 done (0.0%)
+counts                {"pending":4,"ready":0,"in_progress":0,"done":0,"failed":0,"cancelled":0}
+ready                 tsk_f643c98e60
+criticalPath          tsk_f643c98e60 -> tsk_df04e303fb -> tsk_24a9877797
+blocked               (none)
+failed                (none)
+
+-- start + complete the first task --
+task                  tsk_f643c98e60
+title                 Register the sandbox key
+status                done
+attempts              1
+updatedAt             2026-01-05T04:00:00.000Z
+
+-- second task fails once, then succeeds on retry --
+task                  tsk_df04e303fb
+title                 rotate the stale secret
+status                failed
+attempts              1
+updatedAt             2026-01-05T06:00:00.000Z
+task                  tsk_df04e303fb
+title                 rotate the stale secret
+status                done
+attempts              2
+updatedAt             2026-01-05T08:00:00.000Z
+
+-- progress after two completions --
+mission               msn_5284ccb4be
+weight                3/6 done (50.0%)
+counts                {"pending":2,"ready":0,"in_progress":0,"done":2,"failed":0,"cancelled":0}
+ready                 tsk_24a9877797, tsk_2bb0579c86
+criticalPath          tsk_2bb0579c86
+blocked               (none)
+failed                (none)
+
+-- journal integrity --
+verify                ok (12 records)
+=== end demo ===
